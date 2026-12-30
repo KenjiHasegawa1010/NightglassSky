@@ -1,0 +1,12 @@
+{
+  "name": "nightglass-sky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline interactive planisphere and celestial sphere",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/smoke.cjs",
+    "check:names": "node scripts/check-names.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

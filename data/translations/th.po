@@ -1,0 +1,533 @@
+# Translators:
+# Alexander V. Wolf <alex.v.wolf@gmail.com>, 2025
+# Ruslan Kabatsaev, 2025
+# cardinot <mcardinot@gmail.com>, 2026
+# Worachate Boonplod, 2026
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
+"Last-Translator: Worachate Boonplod, 2026\n"
+"Language-Team: Thai (https://app.transifex.com/stellarium/teams/80998/th/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Modern constellation, native: Aquila
+#. Modern (IAU) constellation, native: Aquila
+msgctxt "IAU constellation name"
+msgid "Eagle"
+msgstr "นกอินทรี"
+
+#. Modern constellation, native: Andromeda, byname: Chained Maiden
+#. Modern (IAU) constellation, native: Andromeda, byname: Chained Maiden
+msgctxt "IAU constellation name"
+msgid "Andromeda"
+msgstr "แอนดรอเมดา"
+
+#. Modern constellation, native: Sculptor
+#. Modern (IAU) constellation, native: Sculptor
+msgctxt "IAU constellation name"
+msgid "Sculptor"
+msgstr "ช่างแกะสลัก"
+
+#. Modern constellation, native: Ara
+#. Modern (IAU) constellation, native: Ara
+msgctxt "IAU constellation name"
+msgid "Altar"
+msgstr "แท่นบูชา"
+
+#. Modern constellation, native: Libra
+#. Modern (IAU) constellation, native: Libra
+msgctxt "IAU constellation name"
+msgid "Scales"
+msgstr "คันชั่ง"
+
+#. Modern constellation, native: Cetus, byname: Sea Monster
+msgctxt "IAU constellation name"
+msgid "Whale"
+msgstr "ซีตัส"
+
+#. Modern constellation, native: Aries
+#. Modern (IAU) constellation, native: Aries
+msgctxt "IAU constellation name"
+msgid "Ram"
+msgstr "แกะ"
+
+#. Modern constellation, native: Scutum
+#. Modern (IAU) constellation, native: Scutum
+msgctxt "IAU constellation name"
+msgid "Shield"
+msgstr "โล่"
+
+#. Modern constellation, native: Pyxis
+#. Modern (IAU) constellation, native: Pyxis
+msgctxt "IAU constellation name"
+msgid "Mariner Compass"
+msgstr "เข็มทิศ"
+
+#. Modern constellation, native: Caelum
+#. Modern (IAU) constellation, native: Caelum
+msgctxt "IAU constellation name"
+msgid "Engraving Tool"
+msgstr "สิ่ว"
+
+#. Modern constellation, native: Chamaeleon
+#. Modern (IAU) constellation, native: Chamaeleon
+msgctxt "IAU constellation name"
+msgid "Chameleon"
+msgstr "กิ้งก่าคะมีเลียน"
+
+#. Modern constellation, native: Cancer
+#. Modern (IAU) constellation, native: Cancer
+msgctxt "IAU constellation name"
+msgid "Crab"
+msgstr "ปู"
+
+#. Modern constellation, native: Capricornus, byname: Sea Goat
+#. Modern (IAU) constellation, native: Capricornus, byname: Sea Goat
+msgctxt "IAU constellation name"
+msgid "Capricornus"
+msgstr "แพะทะเล"
+
+#. Modern constellation, native: Carina
+#. Modern (IAU) constellation, native: Carina
+msgctxt "IAU constellation name"
+msgid "Keel"
+msgstr "กระดูกงูเรือ"
+
+#. Modern constellation, native: Cassiopeia, byname: Seated Queen
+#. Modern (IAU) constellation, native: Cassiopeia, byname: Seated Queen
+msgctxt "IAU constellation name"
+msgid "Cassiopeia"
+msgstr "แคสซิโอเปีย"
+
+#. Modern constellation, native: Centaurus
+#. Modern (IAU) constellation, native: Centaurus
+msgctxt "IAU constellation name"
+msgid "Centaur"
+msgstr "คนครึ่งม้า"
+
+#. Modern constellation, native: Cepheus, byname: King
+#. Modern (IAU) constellation, native: Cepheus, byname: King
+msgctxt "IAU constellation name"
+msgid "Cepheus"
+msgstr "ซีฟิอัส"
+
+#. Modern constellation, native: Coma Berenices
+#. Modern (IAU) constellation, native: Coma Berenices
+msgctxt "IAU constellation name"
+msgid "Bernice's Hair"
+msgstr "ผมเบเรนิซ"
+
+#. Modern constellation, native: Canes Venatici
+#. Modern (IAU) constellation, native: Canes Venatici
+msgctxt "IAU constellation name"
+msgid "Hunting Dogs"
+msgstr "หมาล่าเนื้อ"
+
+#. Modern constellation, native: Auriga
+#. Modern (IAU) constellation, native: Auriga
+msgctxt "IAU constellation name"
+msgid "Charioteer"
+msgstr "สารถี"
+
+#. Modern constellation, native: Columba
+#. Modern (IAU) constellation, native: Columba
+msgctxt "IAU constellation name"
+msgid "Dove"
+msgstr "นกเขา"
+
+#. Modern constellation, native: Circinus
+#. Modern (IAU) constellation, native: Circinus
+msgctxt "IAU constellation name"
+msgid "Drawing Compass"
+msgstr "วงเวียน"
+
+#. Modern constellation, native: Crater
+#. Modern (IAU) constellation, native: Crater
+msgctxt "IAU constellation name"
+msgid "Cup"
+msgstr "ถ้วย"
+
+#. Modern constellation, native: Corona Australis
+#. Modern (IAU) constellation, native: Corona Australis
+msgctxt "IAU constellation name"
+msgid "Southern Crown"
+msgstr "มงกุฎใต้"
+
+#. Modern constellation, native: Corona Borealis
+#. Modern (IAU) constellation, native: Corona Borealis
+msgctxt "IAU constellation name"
+msgid "Northern Crown"
+msgstr "มงกุฎเหนือ"
+
+#. Modern constellation, native: Corvus
+#. Modern (IAU) constellation, native: Corvus
+msgctxt "IAU constellation name"
+msgid "Crow"
+msgstr "นกกา"
+
+#. Modern constellation, native: Crux
+#. Modern (IAU) constellation, native: Crux
+msgctxt "IAU constellation name"
+msgid "Southern Cross"
+msgstr "กางเขนใต้"
+
+#. Modern constellation, native: Cygnus
+#. Modern (IAU) constellation, native: Cygnus
+msgctxt "IAU constellation name"
+msgid "Swan"
+msgstr "หงส์"
+
+#. Modern constellation, native: Delphinus
+#. Modern (IAU) constellation, native: Delphinus
+msgctxt "IAU constellation name"
+msgid "Dolphin"
+msgstr "โลมา"
+
+#. Modern constellation, native: Dorado, byname: Dolphinfish
+#. Modern (IAU) constellation, native: Dorado, byname: Dolphinfish
+msgctxt "IAU constellation name"
+msgid "Swordfish"
+msgstr "ปลากระโทงแทง"
+
+#. Modern constellation, native: Draco
+#. Modern (IAU) constellation, native: Draco
+msgctxt "IAU constellation name"
+msgid "Dragon"
+msgstr "มังกร"
+
+#. Modern constellation, native: Norma
+#. Modern (IAU) constellation, native: Norma
+msgctxt "IAU constellation name"
+msgid "Carpenter's Square"
+msgstr "ไม้ฉาก"
+
+#. Modern constellation, native: Eridanus, byname: River
+#. Modern (IAU) constellation, native: Eridanus, byname: River
+msgctxt "IAU constellation name"
+msgid "Eridanus"
+msgstr "แม่น้ำ"
+
+#. Modern constellation, native: Sagitta
+#. Modern (IAU) constellation, native: Sagitta
+msgctxt "IAU constellation name"
+msgid "Arrow"
+msgstr "ลูกธนู"
+
+#. Modern constellation, native: Fornax
+#. Modern (IAU) constellation, native: Fornax
+msgctxt "IAU constellation name"
+msgid "Furnace"
+msgstr "เตาหลอม"
+
+#. Modern constellation, native: Gemini
+#. Modern (IAU) constellation, native: Gemini
+msgctxt "IAU constellation name"
+msgid "Twins"
+msgstr "คนคู่"
+
+#. Modern constellation, native: Camelopardalis
+#. Modern (IAU) constellation, native: Camelopardalis
+msgctxt "IAU constellation name"
+msgid "Giraffe"
+msgstr "ยีราฟ"
+
+#. Modern constellation, native: Canis Major
+#. Modern (IAU) constellation, native: Canis Major
+msgctxt "IAU constellation name"
+msgid "Greater Dog"
+msgstr "หมาใหญ่"
+
+#. Modern constellation, native: Ursa Major
+#. Modern (IAU) constellation, native: Ursa Major
+msgctxt "IAU constellation name"
+msgid "Great Bear"
+msgstr "หมีใหญ่"
+
+#. Modern constellation, native: Grus
+#. Modern (IAU) constellation, native: Grus
+msgctxt "IAU constellation name"
+msgid "Crane"
+msgstr "นกกระเรียน"
+
+#. Modern constellation, native: Hercules, byname: Kneeler
+#. Modern (IAU) constellation, native: Hercules
+msgctxt "IAU constellation name"
+msgid "Hercules"
+msgstr "เฮอร์คิวลีส"
+
+#. Modern constellation, native: Horologium
+#. Modern (IAU) constellation, native: Horologium
+msgctxt "IAU constellation name"
+msgid "Clock"
+msgstr "นาฬิกา"
+
+#. Modern constellation, native: Hydra
+msgctxt "IAU constellation name"
+msgid "Water Snake"
+msgstr "งูไฮดรา"
+
+#. Modern constellation, native: Hydrus
+msgctxt "IAU constellation name"
+msgid "Lesser Water Snake"
+msgstr "งูไฮดรัส"
+
+#. Modern constellation, native: Indus
+#. Modern (IAU) constellation, native: Indus
+msgctxt "IAU constellation name"
+msgid "Indian"
+msgstr "อินเดียนแดง"
+
+#. Modern constellation, native: Lacerta
+#. Modern (IAU) constellation, native: Lacerta
+msgctxt "IAU constellation name"
+msgid "Lizard"
+msgstr "กิ้งก่า"
+
+#. Modern constellation, native: Monoceros
+#. Modern (IAU) constellation, native: Monoceros
+msgctxt "IAU constellation name"
+msgid "Unicorn"
+msgstr "ยูนิคอร์น"
+
+#. Modern constellation, native: Lepus
+#. Modern (IAU) constellation, native: Lepus
+msgctxt "IAU constellation name"
+msgid "Hare"
+msgstr "กระต่ายป่า"
+
+#. Modern constellation, native: Leo
+#. Modern (IAU) constellation, native: Leo
+msgctxt "IAU constellation name"
+msgid "Lion"
+msgstr "สิงโต"
+
+#. Modern constellation, native: Lupus
+#. Modern (IAU) constellation, native: Lupus
+msgctxt "IAU constellation name"
+msgid "Wolf"
+msgstr "หมาป่า"
+
+#. Modern constellation, native: Lynx
+#. Modern (IAU) constellation, native: Lynx
+msgctxt "IAU constellation name"
+msgid "Lynx"
+msgstr "แมวป่า"
+
+#. Modern constellation, native: Lyra
+#. Modern (IAU) constellation, native: Lyra
+msgctxt "IAU constellation name"
+msgid "Lyre"
+msgstr "พิณ"
+
+#. Modern constellation, native: Antlia
+#. Modern (IAU) constellation, native: Antlia
+msgctxt "IAU constellation name"
+msgid "Air Pump"
+msgstr "เครื่องสูบลม"
+
+#. Modern constellation, native: Microscopium
+#. Modern (IAU) constellation, native: Microscopium
+msgctxt "IAU constellation name"
+msgid "Microscope"
+msgstr "กล้องจุลทรรศน์"
+
+#. Modern constellation, native: Musca
+#. Modern (IAU) constellation, native: Musca
+msgctxt "IAU constellation name"
+msgid "Fly"
+msgstr "แมลงวัน"
+
+#. Modern constellation, native: Octans
+#. Modern (IAU) constellation, native: Octans
+msgctxt "IAU constellation name"
+msgid "Octant"
+msgstr "ออกแทนต์"
+
+#. Modern constellation, native: Apus
+#. Modern (IAU) constellation, native: Apus
+msgctxt "IAU constellation name"
+msgid "Bird of Paradise"
+msgstr "นกการเวก"
+
+#. Modern constellation, native: Ophiuchus
+#. Modern (IAU) constellation, native: Ophiuchus
+msgctxt "IAU constellation name"
+msgid "Serpent Bearer"
+msgstr "คนแบกงู"
+
+#. Modern constellation, native: Orion, byname: Hunter
+msgctxt "IAU constellation name"
+msgid "Orion"
+msgstr "นายพราน"
+
+#. Modern constellation, native: Pavo
+#. Modern (IAU) constellation, native: Pavo
+msgctxt "IAU constellation name"
+msgid "Peacock"
+msgstr "นกยูง"
+
+#. Modern constellation, native: Pegasus, byname: Winged Horse
+msgctxt "IAU constellation name"
+msgid "Pegasus"
+msgstr "ม้าบิน"
+
+#. Modern constellation, native: Pictor
+#. Modern (IAU) constellation, native: Pictor
+msgctxt "IAU constellation name"
+msgid "Painter's Easel"
+msgstr "ขาตั้งภาพ"
+
+#. Modern constellation, native: Perseus, byname: Hero
+msgctxt "IAU constellation name"
+msgid "Perseus"
+msgstr "เพอร์ซิอัส"
+
+#. Modern constellation, native: Equuleus
+#. Modern (IAU) constellation, native: Equuleus
+msgctxt "IAU constellation name"
+msgid "Little Horse"
+msgstr "ม้าแกลบ"
+
+#. Modern constellation, native: Canis Minor
+#. Modern (IAU) constellation, native: Canis Minor
+msgctxt "IAU constellation name"
+msgid "Lesser Dog"
+msgstr "หมาเล็ก"
+
+#. Modern constellation, native: Leo Minor
+#. Modern (IAU) constellation, native: Leo Minor
+msgctxt "IAU constellation name"
+msgid "Lesser Lion"
+msgstr "สิงโตเล็ก"
+
+#. Modern constellation, native: Vulpecula
+#. Modern (IAU) constellation, native: Vulpecula
+msgctxt "IAU constellation name"
+msgid "Fox"
+msgstr "หมาจิ้งจอก"
+
+#. Modern constellation, native: Ursa Minor
+#. Modern (IAU) constellation, native: Ursa Minor
+msgctxt "IAU constellation name"
+msgid "Lesser Bear"
+msgstr "หมีเล็ก"
+
+#. Modern constellation, native: Phoenix
+#. Modern (IAU) constellation, native: Phoenix
+msgctxt "IAU constellation name"
+msgid "Phoenix"
+msgstr "นกฟีนิกซ์"
+
+#. Modern constellation, native: Pisces
+#. Modern (IAU) constellation, native: Pisces
+msgctxt "IAU constellation name"
+msgid "Fishes"
+msgstr "ปลา"
+
+#. Modern constellation, native: Piscis Austrinus
+#. Modern (IAU) constellation, native: Piscis Austrinus
+msgctxt "IAU constellation name"
+msgid "Southern Fish"
+msgstr "ปลาใต้"
+
+#. Modern constellation, native: Volans
+#. Modern (IAU) constellation, native: Volans
+msgctxt "IAU constellation name"
+msgid "Flying Fish"
+msgstr "ปลาบิน"
+
+#. Modern constellation, native: Puppis
+#. Modern (IAU) constellation, native: Puppis
+msgctxt "IAU constellation name"
+msgid "Stern"
+msgstr "ท้ายเรือ"
+
+#. Modern constellation, native: Reticulum
+#. Modern (IAU) constellation, native: Reticulum
+msgctxt "IAU constellation name"
+msgid "Reticle"
+msgstr "ตาข่าย"
+
+#. Modern constellation, native: Sagittarius
+#. Modern (IAU) constellation, native: Sagittarius
+msgctxt "IAU constellation name"
+msgid "Archer"
+msgstr "คนยิงธนู"
+
+#. Modern constellation, native: Scorpius
+#. Modern (IAU) constellation, native: Scorpius
+msgctxt "IAU constellation name"
+msgid "Scorpion"
+msgstr "แมงป่อง"
+
+#. Modern constellation, native: Serpens
+#. Modern (IAU) constellation, native: Serpens
+msgctxt "IAU constellation name"
+msgid "Serpent"
+msgstr "งู"
+
+#. Modern constellation, native: Sextans
+#. Modern (IAU) constellation, native: Sextans
+msgctxt "IAU constellation name"
+msgid "Sextant"
+msgstr "เซกซ์แทนต์"
+
+#. Modern constellation, native: Mensa
+#. Modern (IAU) constellation, native: Mensa
+msgctxt "IAU constellation name"
+msgid "Table Mountain"
+msgstr "ภูเขา"
+
+#. Modern constellation, native: Taurus
+#. Modern (IAU) constellation, native: Taurus
+msgctxt "IAU constellation name"
+msgid "Bull"
+msgstr "วัว"
+
+#. Modern constellation, native: Telescopium
+#. Modern (IAU) constellation, native: Telescopium
+msgctxt "IAU constellation name"
+msgid "Telescope"
+msgstr "กล้องโทรทรรศน์"
+
+#. Modern constellation, native: Tucana
+#. Modern (IAU) constellation, native: Tucana
+msgctxt "IAU constellation name"
+msgid "Toucan"
+msgstr "นกทูแคน"
+
+#. Modern constellation, native: Triangulum
+#. Modern (IAU) constellation, native: Triangulum
+msgctxt "IAU constellation name"
+msgid "Triangle"
+msgstr "สามเหลี่ยม"
+
+#. Modern constellation, native: Triangulum Australe
+#. Modern (IAU) constellation, native: Triangulum Australe
+msgctxt "IAU constellation name"
+msgid "Southern Triangle"
+msgstr "สามเหลี่ยมใต้"
+
+#. Modern constellation, native: Aquarius
+#. Modern (IAU) constellation, native: Aquarius
+msgctxt "IAU constellation name"
+msgid "Water Bearer"
+msgstr "คนแบกหม้อน้ำ"
+
+#. Modern constellation, native: Virgo
+#. Modern (IAU) constellation, native: Virgo
+msgctxt "IAU constellation name"
+msgid "Maiden"
+msgstr "หญิงสาว"
+
+#. Modern constellation, native: Vela
+#. Modern (IAU) constellation, native: Vela
+msgctxt "IAU constellation name"
+msgid "Sails"
+msgstr "ใบเรือ"

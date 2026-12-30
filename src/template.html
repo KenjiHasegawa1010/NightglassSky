@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nightglass Sky · Planisphere</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important} :root{--bg:#080e1b;--panel:#111c2e;--line:#28364c;--muted:#94a6bd;--text:#e9eff8;--accent:#74ddca;--gold:#e7bf79;--field:#0c1525;font-family:Inter,"Segoe UI","Noto Sans", "Yu Gothic UI",Meiryo,system-ui,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 25% 0%,#14223b 0%,transparent 42%),var(--bg)}button,input,select{font:inherit}button,select,summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{color:inherit}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{height:70px;border-bottom:1px solid #243147;background:#0b1322b8;display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1320px)/2));gap:16px}
+.brand{display:flex;align-items:center;gap:12px;direction:ltr}.brandmark{width:38px;height:38px;border:1px solid #517b83;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#203c4b,#14263b);color:var(--accent)}.brandmark svg{width:28px;height:28px;stroke-width:1.4}.brandname{font-size:20px;letter-spacing:.22em;font-weight:750;line-height:1}.brandline{font-size:9px;letter-spacing:.24em;color:#9aacbf;margin-top:5px;font-weight:650}
+.langwrap{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#121e30;border-radius:10px;padding:0 11px;color:var(--accent)}.langwrap select{border:0;background:transparent;color:var(--text);padding:9px 3px;max-width:175px;outline:none}
+main{max-width:1376px;padding:27px 28px 22px;margin:auto}.intro{margin:0 0 22px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.13em}.eyebrow:before{content:"";width:23px;height:2px;border-radius:2px;background:var(--accent)}h1{font-size:clamp(30px,3.7vw,51px);letter-spacing:.025em;line-height:1.15;margin:8px 0 5px;font-weight:720}p{margin:0}.intro p{font-size:15px;color:var(--muted);line-height:1.65}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,345px);align-items:start;gap:20px}.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 38px #0003;background:var(--panel)}
+.chartcard{background:radial-gradient(ellipse at 48% 42%,#172b47 0%,#101c30 48%,#0d1728 100%)}.cardhead{min-height:68px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.headgroup{display:flex;align-items:center;gap:11px;min-width:0}.headicon{width:36px;height:36px;border-radius:11px;background:#1d3444;color:var(--accent);display:grid;place-items:center;flex:none}.headgroup h2,.panelhead h2{font-size:17px;font-weight:670;margin:0;line-height:1.35}.headgroup p{font-size:11px;color:var(--muted);margin-top:2px}.status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #326258;border-radius:100px;color:var(--accent);background:#17362f;font-size:11px;font-weight:650;white-space:nowrap}.status.fixed{background:#222b3b;color:#b5c0d1;border-color:#3a485d}.dot{height:7px;width:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}.status:not(.fixed) .dot{animation:pulse 2.4s infinite}@keyframes pulse{50%{opacity:.55}}
+.chartstage{position:relative;padding:7px 12px 4px;display:flex;justify-content:center;align-items:center}.chartstage canvas{width:min(100%,750px);height:auto;aspect-ratio:1;display:block;touch-action:none;cursor:grab}.chartstage canvas.dragging{cursor:grabbing}.tip{position:absolute;pointer-events:none;z-index:2;background:#091321f2;border:1px solid #52677d;border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;color:var(--text);box-shadow:0 5px 16px #0007}.tip[hidden]{display:none}
+.chartfoot{border-top:1px solid var(--line);padding:13px 20px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0d1728a6}.legend{display:flex;gap:11px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend strong{font-size:12px;color:#c4d0e1;font-weight:600}.legenditem{display:flex;align-items:center;gap:4px;direction:ltr}.legendstar{display:inline-block;background:#edf4ff;border-radius:50%;box-shadow:0 0 5px #b6d8ff9c}.footnote{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.footnote svg{width:15px;height:15px}
+.selection{margin:0 18px 15px;border:1px solid #415979;background:#18263a;border-radius:11px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.selection[hidden]{display:none}.selection strong{font-size:15px;color:var(--gold)}.selection p{font-size:12px;color:#b7c5d8;margin-top:3px}.iconbtn{border:1px solid var(--line);background:#182438;border-radius:9px;display:grid;place-items:center;width:34px;height:34px;flex:none}.iconbtn:hover,.softbtn:hover{background:#25364c;border-color:#50677f}
+.panelhead{display:flex;align-items:center;gap:10px;padding:17px 18px;border-bottom:1px solid var(--line)}.panelhead svg{color:var(--accent)}.section{padding:16px 18px 18px;border-bottom:1px solid var(--line)}.section:last-child{border:0}.sectiontitle{display:flex;align-items:center;gap:9px;margin:0 0 13px;font-size:14px;font-weight:680}.sectiontitle svg{width:17px;height:17px;color:var(--accent)}.num{margin-inline-start:auto;color:#71869f;font-size:10px;font-weight:700;letter-spacing:.1em;direction:ltr}
+label.field{display:block;color:#b8c6d8;font-size:12px;font-weight:550;margin:0 0 6px}.fieldgroup{margin-bottom:13px}.fieldgroup:last-child{margin-bottom:0}input:not([type=range]):not([type=checkbox]),.fieldselect{width:100%;min-width:0;height:39px;border:1px solid #32435b;border-radius:9px;background:var(--field);color:var(--text);padding:0 10px;font-size:14px;outline-offset:2px}input[type=date],input[type=time]{direction:ltr;color-scheme:dark}.dategroup{display:flex;gap:6px;align-items:center}.dategroup input{flex:1}.dategroup .iconbtn{width:32px;height:39px;background:var(--field)}.dategroup svg{width:16px;height:16px}
+input[type=range]{width:100%;height:19px;margin:8px 0 0;accent-color:var(--accent);cursor:pointer}.ticks{display:flex;justify-content:space-between;direction:ltr;color:#8194ac;font-size:10px;font-variant-numeric:tabular-nums;margin-top:0}.softbtn{width:100%;border:1px solid #365568;background:#193142;border-radius:9px;min-height:37px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-weight:650;font-size:13px;margin-top:13px}.softbtn svg{width:16px;height:16px}
+details{margin-top:10px}summary{font-size:12px;color:var(--accent);padding:4px 0;list-style:none;display:flex;align-items:center;gap:6px}summary:before{content:"›";font-size:17px;line-height:1;transform:rotate(0)}details[open] summary:before{transform:rotate(90deg)}.coords{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.coords .full{grid-column:1/-1}.coords input,.coords select{font-size:12px!important}
+.toggleline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px;color:#d4dfed;cursor:pointer}.switch{appearance:none;width:35px;height:20px;flex:none;border:1px solid #485a72;border-radius:20px;background:#26364d;position:relative;margin:0;cursor:pointer;transition:background .15s}.switch:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;left:2px;top:2px;background:#a8b8cc;transition:transform .15s}.switch:checked{background:#327c70;border-color:#54bda9}.switch:checked:after{background:#c8fff0;transform:translateX(15px)}.divider{border-top:1px solid var(--line);margin:8px 0 12px}
+.pagefoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 0;color:#7488a1;font-size:11px}.pagefoot button{border:0;background:transparent;color:#a8b9ce;text-decoration:underline;text-underline-offset:3px;padding:3px}.wordmark{letter-spacing:.15em;font-size:10px;font-weight:650;direction:ltr}
+dialog{color:var(--text);background:var(--panel);border:1px solid #40516b;border-radius:16px;max-width:min(570px,calc(100% - 32px));padding:22px;box-shadow:0 20px 70px #0008}dialog::backdrop{background:#030811b8}dialog h2{font-size:19px;margin:0 0 12px}dialog p,dialog li{color:#c2cfe0;font-size:13px;line-height:1.65}dialog ul{padding-inline-start:22px}dialog a{color:var(--accent)}dialog .softbtn{width:auto;padding:0 18px;margin-inline-start:auto}
+[dir=rtl] .brand{direction:ltr}[dir=rtl] .switch:after{left:auto;right:2px}[dir=rtl] .switch:checked:after{transform:translateX(-15px)}
+@media(min-width:1100px){.chartstage{padding:10px 20px 7px}}@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 285px;gap:13px}main{padding:22px 16px}.topbar{padding:0 18px}.cardhead,.chartfoot{padding-inline:13px}.section{padding-inline:13px}.panelhead{padding-inline:13px}.chartstage{padding-inline:3px}.headgroup p{display:none}}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.topbar{height:58px}.intro{margin-bottom:16px}.chartstage{padding:3px}.headgroup p{display:block}.card{border-radius:14px}.section{padding:15px 16px}.panelhead{padding:15px 16px}.pagefoot{margin-bottom:8px}.chartfoot{gap:8px}.footnote{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.viewbar{display:flex;align-items:center;padding:12px 18px 0;gap:8px}
+.viewtabs{display:inline-flex;gap:3px;background:#0a1424;border:1px solid #2c3e55;padding:3px;border-radius:11px}
+.viewtabs button{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid transparent;background:transparent;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600}
+.viewtabs button svg{width:16px;height:16px}.viewtabs button[aria-pressed=true]{background:#203b49;border-color:#3d6c70;color:#a0f1dc}
+.groundstage{position:relative;margin:13px 15px 0;border:1px solid #354963;border-radius:13px;overflow:hidden;background:#0a1528}
+.groundstage canvas{display:block;width:100%;height:clamp(330px,43vw,540px);touch-action:none;cursor:grab;outline-offset:-3px}.groundstage canvas.dragging{cursor:grabbing}
+.ground-controls{padding:15px 18px 16px}.ground-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.compassbuttons{display:flex;gap:5px;direction:ltr}.compassbuttons button{min-width:38px;height:32px;padding:0 9px;border:1px solid #35475e;border-radius:8px;background:#142337;color:#c4d4e5;font-size:12px}
+.compassbuttons button.active{border-color:#60b9a8;background:#21443f;color:#aaf4df}.ground-sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.rangehead{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:12px;color:#b7c7d9}.rangehead output{color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.ground-note{font-size:11px;color:#8599b1;line-height:1.5}.ground-help{display:flex;align-items:center;gap:6px;font-size:12px;color:#b4c5d7}.ground-help svg{width:15px;height:15px;color:var(--accent)}
+.workspace.ground-mode{display:block}.ground-mode>aside{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ground-mode>aside .panelhead{grid-column:1/-1}.ground-mode>aside .section{border-bottom:0;border-inline-end:1px solid var(--line)}.ground-mode>aside .section:last-child{border-inline-end:0}
+.groundstage canvas{height:clamp(360px,42vw,550px)}
+.scene-tools{position:absolute;inset-inline-end:10px;bottom:10px;display:flex;gap:6px;align-items:center}
+.scene-tools button{border:1px solid #547078;background:#101d2de8;color:#d7e5ed;border-radius:9px;height:34px;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:12px}
+.scene-tools button[aria-pressed=true]{color:#a1e7d7;border-color:#50877b}.scene-tools svg{width:17px;height:17px}
+.groundstage:fullscreen{width:100vw;height:100vh;margin:0;border:0;border-radius:0;background:#080e1b}
+.groundstage:fullscreen canvas{width:100%;height:100%}
+@media(max-width:900px){.ground-mode>aside{grid-template-columns:repeat(2,minmax(0,1fr))}.ground-mode>aside .section:nth-of-type(2){border-inline-end:0}.ground-mode>aside .section:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+@media(max-width:700px){.ground-sliders{grid-template-columns:1fr;gap:7px}.ground-controls{padding:12px 14px}.viewbar{padding-inline:13px}.groundstage{margin-inline:9px}.groundstage canvas{height:360px}}
+@media(max-width:700px){.ground-mode>aside{display:block}.ground-mode>aside .section{border-inline-end:0;border-bottom:1px solid var(--line)}.ground-mode>aside .section:last-child{border-top:0;border-bottom:0}}
+.spherestage{padding:8px 12px 0;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 43%,#17283c 0%,transparent 64%)}
+.spherestage canvas{width:min(100%,780px);height:auto;aspect-ratio:1;display:block;touch-action:none;cursor:grab}.spherestage canvas.dragging{cursor:grabbing}
+.sphere-controls{border-top:1px solid var(--line);padding:14px 18px 16px}.sphere-options{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px}
+.sphere-layers{padding:13px 18px 0;margin-bottom:0}
+.sphere-options label{display:flex;align-items:center;gap:6px;font-size:12px;color:#c2cfe0;cursor:pointer}.sphere-options input{accent-color:var(--accent);margin:0}
+.plane-dot{width:9px;height:9px;border-radius:50%;background:var(--plane);box-shadow:0 0 8px var(--plane)}
+.sphere-sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sphere-reset{border:1px solid var(--line);background:#17263a;border-radius:8px;padding:7px 11px;color:#b7c9db;font-size:12px;margin-top:10px}
+@media(max-width:700px){.sphere-sliders{grid-template-columns:repeat(2,minmax(0,1fr))}.sphere-controls{padding:12px 14px}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+<symbol id="i-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 15 4-6 5 4 2-5M7 15l6 3"/><circle cx="11" cy="9" r="1"/><circle cx="16" cy="13" r="1"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-2L4 9m0 0V4m0 5h5m-5 7a8 8 0 0 0 14 2l2-3m0 0v5m0-5h-5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.3"/></symbol>
+<symbol id="i-horizon" viewBox="0 0 24 24"><path d="M3 16h18M5 20h14M7 16a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+</svg>
+<header class="topbar">
+ <div class="brand"><div class="brandmark"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="15" ry="5" transform="rotate(-35 16 16)"/><path d="m16 8 1.7 6.3L24 16l-6.3 1.7L16 24l-1.7-6.3L8 16l6.3-1.7Z" fill="currentColor" stroke="none"/></svg></div><div><div class="brandname">NIGHTGLASS SKY</div><div class="brandline">PLANISPHERE</div></div></div>
+ <div class="langwrap"><svg aria-hidden="true"><use href="#i-globe"/></svg><select id="language" data-aria="language"></select></div>
+</header>
+<main>
+ <div class="intro"><div class="eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="title"></h1><p data-i18n="subtitle"></p></div>
+ <div class="workspace" id="workspace">
+  <section class="card chartcard">
+   <div class="cardhead"><div class="headgroup"><div class="headicon"><svg aria-hidden="true"><use href="#i-sky"/></svg></div><div><h2 id="chartTitle" data-i18n="chart"></h2><p id="chartMeta"></p></div></div><span id="status" class="status"><span class="dot"></span><span id="statusText"></span></span></div>
+   <div class="viewbar"><div class="viewtabs" role="group"><button id="mapView" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sky"/></svg><span data-i18n="mapView"></span></button><button id="groundView" aria-pressed="true"><svg aria-hidden="true"><use href="#i-horizon"/></svg><span data-i18n="groundView"></span></button><button id="sphereView" aria-pressed="false"><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="sphereView"></span></button></div></div>
+   <div class="chartstage" id="stage"><canvas id="sky" width="750" height="750" tabindex="0" aria-label="Sky chart"></canvas><div id="tip" class="tip" hidden></div></div>
+   <div class="groundstage" id="groundStage" hidden><canvas id="ground" width="900" height="500" tabindex="0"></canvas><div id="groundTip" class="tip" hidden></div>
+    <div class="scene-tools"><button id="guideToggle" aria-pressed="true"><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="guides"></span></button><button id="fullScreen" data-aria="fullscreen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+   </div>
+   <div id="sphereLayers" class="sphere-options sphere-layers" hidden>
+     <label><input type="checkbox" id="sphereGrid" checked><span data-i18n="equatorialGrid"></span></label>
+     <label><input type="checkbox" id="sphereEquator" checked><i class="plane-dot" style="--plane:#70ddcd"></i><span data-i18n="equator"></span></label>
+     <label><input type="checkbox" id="sphereEcliptic" checked><i class="plane-dot" style="--plane:#edc077"></i><span data-i18n="ecliptic"></span></label>
+     <label><input type="checkbox" id="sphereHorizon" checked><i class="plane-dot" style="--plane:#ef8993"></i><span data-i18n="horizon"></span></label>
+     <label><input type="checkbox" id="sphereBack" checked><span data-i18n="farSide"></span></label>
+   </div>
+   <div class="spherestage" id="sphereStage" hidden><canvas id="sphere" width="750" height="750" tabindex="0"></canvas></div>
+   <div id="sphereControls" class="sphere-controls" hidden>
+    <div class="sphere-sliders">
+     <div><label class="rangehead" for="sphereRa"><span data-i18n="ra"></span><output id="sphereRaValue"></output></label><input id="sphereRa" type="range" min="0" max="23.9" step=".1"></div>
+     <div><label class="rangehead" for="sphereDec"><span data-i18n="dec"></span><output id="sphereDecValue"></output></label><input id="sphereDec" type="range" min="-90" max="90" step="1"></div>
+     <div><label class="rangehead" for="sphereRoll"><span data-i18n="roll"></span><output id="sphereRollValue"></output></label><input id="sphereRoll" type="range" min="-180" max="180" step="1"></div>
+     <div><label class="rangehead" for="sphereZoom"><span data-i18n="zoom"></span><output id="sphereZoomValue"></output></label><input id="sphereZoom" type="range" min=".75" max="1.45" step=".05"></div>
+    </div>
+    <button class="sphere-reset" id="sphereReset" data-i18n="resetView"></button>
+    <p class="ground-note" data-i18n="sphereNote"></p>
+   </div>
+   <div id="groundControls" class="ground-controls" hidden>
+    <div class="ground-top"><div class="ground-help"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="groundHint"></span></div>
+     <div class="compassbuttons" id="compassButtons">
+      <button data-heading="0" data-i18n="north"></button><button data-heading="90" data-i18n="east"></button><button data-heading="180" data-i18n="south"></button><button data-heading="270" data-i18n="west"></button>
+     </div>
+    </div>
+    <div class="ground-sliders">
+     <div><label class="rangehead" for="heading"><span data-i18n="heading"></span><output id="headingValue"></output></label><input id="heading" type="range" min="0" max="359" step="1"></div>
+     <div><label class="rangehead" for="lookHeight"><span data-i18n="lookHeight"></span><output id="heightValue"></output></label><input id="lookHeight" type="range" min="-45" max="90" step="1"></div>
+     <div><label class="rangehead" for="fov"><span data-i18n="fov"></span><output id="fovValue"></output></label><input id="fov" type="range" min="35" max="110" step="1"></div>
+    </div>
+    <p class="ground-note" data-i18n="groundNote"></p>
+   </div>
+   <div id="selection" class="selection" hidden><div><strong id="selectionTitle"></strong><p id="selectionText"></p></div><button id="clear" class="iconbtn" data-aria="clear"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+   <div class="chartfoot"><div class="legend"><strong data-i18n="legend"></strong><span class="legenditem"><i class="legendstar" style="width:9px;height:9px"></i>0</span><span class="legenditem"><i class="legendstar" style="width:6px;height:6px"></i>2</span><span class="legenditem"><i class="legendstar" style="width:4px;height:4px"></i>4</span><span class="legenditem"><i class="legendstar" style="width:2px;height:2px"></i>6</span></div><div class="footnote"><svg aria-hidden="true"><use href="#i-info"/></svg><span id="chartFootHint"></span></div><div id="dayNote" class="footnote" hidden></div></div>
+  </section>
+  <aside class="card">
+   <div class="panelhead"><svg aria-hidden="true"><use href="#i-sliders"/></svg><h2 data-i18n="settings"></h2></div>
+   <section class="section">
+    <h3 class="sectiontitle"><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="local"></span><span class="num">01</span></h3>
+    <div class="fieldgroup"><label class="field" for="date" data-i18n="date"></label><div class="dategroup"><button class="iconbtn" id="prev" data-aria="stepBack"><svg><use href="#i-left"/></svg></button><input id="date" type="date" min="1900-01-01" max="2100-12-31"><button class="iconbtn" id="next" data-aria="stepForward"><svg><use href="#i-right"/></svg></button></div></div>
+    <div class="fieldgroup"><label class="field" for="time" data-i18n="time"></label><input id="time" type="time" step="60"><input id="timeSlider" type="range" min="0" max="1439" step="1" data-aria="time"><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+    <button id="now" class="softbtn"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="now"></span></button>
+   </section>
+   <section class="section">
+    <h3 class="sectiontitle"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="location"></span><span class="num">02</span></h3>
+    <label class="field" for="city" data-i18n="city"></label><select id="city" class="fieldselect"></select>
+    <details id="coordDetails"><summary data-i18n="advanced"></summary><div class="coords">
+     <div><label class="field" for="lat" data-i18n="lat"></label><input id="lat" type="number" min="-90" max="90" step="0.01" dir="ltr"></div>
+     <div><label class="field" for="lon" data-i18n="lon"></label><input id="lon" type="number" min="-180" max="180" step="0.01" dir="ltr"></div>
+     <div class="full"><label class="field" for="zone" data-i18n="zone"></label><select id="zone" class="fieldselect" dir="ltr"></select></div>
+    </div></details>
+   </section>
+   <section class="section">
+    <h3 class="sectiontitle"><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="display"></span><span class="num">03</span></h3>
+    <label class="toggleline"><span data-i18n="lines"></span><input type="checkbox" class="switch" id="lines" checked></label>
+    <label class="toggleline"><span data-i18n="labels"></span><input type="checkbox" class="switch" id="labels" checked></label>
+    <label class="toggleline" id="horizontalGridControl"><span data-i18n="grid"></span><input type="checkbox" class="switch" id="grid" checked></label>
+    <div class="divider"></div><label class="field" for="find" data-i18n="find"></label><select id="find" class="fieldselect"></select>
+    <div class="fieldgroup" style="margin-top:12px"><label class="field" for="limit" data-i18n="limit"></label><select id="limit" class="fieldselect" dir="ltr"><option>4.0</option><option>5.0</option><option>5.5</option><option>6.0</option><option>6.5</option></select></div>
+   </section>
+  </aside>
+ </div>
+ <footer class="pagefoot"><div><span class="wordmark">NIGHTGLASS SKY</span><div>Created by Kenji Hasegawa, 2026</div></div><button id="credits" data-i18n="data"></button></footer>
+</main>
+<dialog id="creditsDialog"><h2 data-i18n="data"></h2>
+ <p>Nightglass Sky</p><p>Created by Kenji Hasegawa, 2026</p><ul>
+ <li>HYG Database, Astronexus. Stellar positions and magnitudes, filtered and reformatted. <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG Database</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+ <li>Stellarium’s Western sky culture. Constellation lines adapted to HIP identifiers. <a href="https://github.com/Stellarium/stellarium-skycultures/tree/master/western" target="_blank" rel="noopener">Western sky culture</a> · CC BY-SA. Translated names from <a href="https://github.com/Stellarium/stellarium/tree/master/po/stellarium-skycultures" target="_blank" rel="noopener">Stellarium translations</a> · <a href="https://github.com/Stellarium/stellarium/blob/master/COPYING" target="_blank" rel="noopener">GPL v2</a>.</li>
+ <li>Hindi constellation labels include adapted <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> labels under CC0.</li>
+ <li>Celestial reference systems and planes follow the overview in <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter2-2/" target="_blank" rel="noopener">NASA’s Reference Systems</a>.</li>
+ <li>Mean sidereal time and precession are approximate. The chart uses a zenith-centred equidistant projection and a geometric horizon. Atmospheric refraction, proper motion and daylight are not modelled.</li>
+ </ul><p>Embedded catalog data are in <code>ATLAS_DATA</code>. HYG is CC BY-SA 4.0, Western sky culture text and data are CC BY-SA, and Wikidata labels are CC0. See the repository’s third-party notices for details.</p>
+ <button id="closeCredits" class="softbtn" data-i18n="close"></button>
+</dialog>
+<script>
+/*__I18N__*/
+/*__ATLAS_DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
