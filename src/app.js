@@ -38,6 +38,9 @@ if(savedPlace && Number.isFinite(savedPlace.lat) && Math.abs(savedPlace.lat)<=90
 }
 const savedDisplay=storage.get('display',{}), display={lines:savedDisplay.lines!==false,labels:savedDisplay.labels!==false,grid:savedDisplay.grid!==false};
 let limit=storage.get('magnitudeVersion',0)===1&&[4,5,5.5,6,6.5].includes(savedDisplay.limit)?savedDisplay.limit:6;
+const groundLimits=[4,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10];
+const savedGroundLimit=storage.get('groundLimit',limit);
+let groundLimit=groundLimits.includes(savedGroundLimit)?savedGroundLimit:limit;
 storage.set('magnitudeVersion',1);
 let instant=Date.now(), live=true, selectedCon=null, selectedStar=null;
 let view='map',groundReady=false,sphereReady=false;
@@ -132,6 +135,8 @@ function syncControls(){
   if(document.activeElement!==$('lat'))$('lat').value=place.lat;
   if(document.activeElement!==$('lon'))$('lon').value=place.lon;
   $('zone').value=place.zone;$('limit').value=limit.toFixed(1);
+  $('groundLimit').value=groundLimit.toFixed(1);
+  $('groundLimitControl').hidden=view!=='ground';$('limitControl').hidden=view==='ground';
   $('city').value=Number.isInteger(place.city)&&cities[place.city]?String(place.city):'custom';
   for(const k of ['lines','labels','grid'])$(k).checked=display[k];
   $('status').classList.toggle('fixed',!live);$('statusText').textContent=t(live?'live':'paused');
@@ -147,7 +152,7 @@ function syncControls(){
   $('stage').setAttribute('aria-label',name+' · '+formatMoment());
 }
 const canvas=$('sky'),ctx=canvas.getContext('2d');
-let W=0,R=0,C=0,visibleStars=[],visibleCons=new Map(),lastEpoch=NaN,epochStars=[],epochMap=new Map(),epochDust=[];
+let W=0,R=0,C=0,visibleStars=[],visibleCons=new Map(),lastEpoch=NaN,epochLimit=-Infinity,epochStars=[],epochMap=new Map(),epochDust=[];
 const clamp01=x=>clamp(x,0,1);
 function precess(ra,dec,T){
   const zeta=(2306.2181*T+0.30188*T*T+0.017998*T*T*T)/3600*RAD;
@@ -173,12 +178,23 @@ for(let i=0;i<1800;i++){
   dust.push({ra:wrap(Math.atan2(y,x)/RAD),dec:Math.asin(z)/RAD,a:rand(),cloud:i<120});
 }
 function ensureEpoch(jd){
-  const day=Math.floor(jd);
-  if(day===lastEpoch)return;
+  const day=Math.floor(jd),required=view==='ground'?Math.max(6.5,groundLimit):6.5;
+  if(day===lastEpoch&&epochLimit>=required)return;
+  const sameDay=day===lastEpoch;
+  if(!sameDay){epochStars=[];epochMap=new Map();epochLimit=-Infinity}
   lastEpoch=day;const T=(day-2451545)/36525;
-  epochStars=ATLAS_DATA.stars.map(s=>({s,e:precess(s.ra,s.dec,T)}));
-  epochMap=new Map();for(const item of epochStars)if(!epochMap.has(item.s.id))epochMap.set(item.s.id,item.e);
-  epochDust=dust.map(s=>({s,e:precess(s.ra,s.dec,T)}));
+  for(const s of ATLAS_DATA.stars){
+    if(s.m<=epochLimit)continue;
+    if(s.m>required)break;
+    const e=precess(s.ra,s.dec,T);epochStars.push({s,e});
+    if(!epochMap.has(s.id))epochMap.set(s.id,e);
+  }
+  // Constellation lines may include stars fainter than the display limit.
+  for(const id of consForStar.keys())if(!epochMap.has(id)){
+    const s=starById.get(id);if(s)epochMap.set(id,precess(s.ra,s.dec,T));
+  }
+  epochLimit=required;
+  if(!sameDay)epochDust=dust.map(s=>({s,e:precess(s.ra,s.dec,T)}));
 }
 function skyTransform(jd){
   const d=jd-2451545, T=d/36525;
@@ -290,7 +306,7 @@ function starColor(ci){
 function drawStars(tr){
   visibleStars=[];
   for(const item of epochStars){
-    const s=item.s;if(s.m>limit)continue;
+    const s=item.s;if(s.m>limit)break;
     const p=project(item.e,tr);if(p.alt<0)continue;
     visibleStars.push({s,p});
     const rgb=starColor(s.ci),col=rgb.join(',');
@@ -477,6 +493,10 @@ $('lon').addEventListener('change',changeCoordinates);
 $('zone').addEventListener('change',()=>{place.zone=$('zone').value;storage.set('place',place);refresh()});
 for(const k of ['lines','labels','grid'])$(k).addEventListener('change',()=>{display[k]=$(k).checked;storage.set('display',{...display,limit});draw()});
 $('limit').addEventListener('change',()=>{limit=Number($('limit').value);storage.set('display',{...display,limit});draw()});
+$('groundLimit').addEventListener('change',()=>{
+  const value=Number($('groundLimit').value);
+  if(groundLimits.includes(value)){groundLimit=value;storage.set('groundLimit',value);draw()}
+});
 $('find').addEventListener('change',e=>chooseCon(e.target.value));
 $('clear').addEventListener('click',()=>chooseCon(''));
 $('credits').addEventListener('click',()=>$('creditsDialog').showModal());

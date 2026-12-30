@@ -131,10 +131,30 @@ function drawGroundLines(tr,b){
 function drawGroundStars(tr,b){
   visibleStars=[];
   const scale=clamp(gw/850,.75,1.3);
+  // Project equatorial unit vectors directly into camera space.
+  const row=v=>[
+    -v[0]*tr.sl-v[1]*tr.cl*tr.sp+v[2]*tr.cl*tr.cp,
+     v[0]*tr.cl-v[1]*tr.sl*tr.sp+v[2]*tr.sl*tr.cp,
+     v[1]*tr.cp+v[2]*tr.sp
+  ];
+  const right=row(b.right),up=row(b.up),forward=row(b.forward);
+  const horizon=[tr.cl*tr.cp,tr.sl*tr.cp,tr.sp];
+  const faint=Array.from({length:9},()=>[]);
   for(const item of epochStars){
-    const s=item.s;if(s.m>limit)continue;
-    const p=groundPoint(vectorHorizontal(item.e,tr),b);if(!p)continue;
+    const s=item.s;if(s.m>groundLimit)break;
+    const e=item.e,x=e.cd*e.cr,y=e.cd*e.sr,z=e.sd;
+    if(horizon[0]*x+horizon[1]*y+horizon[2]*z<0)continue;
+    const depth=forward[0]*x+forward[1]*y+forward[2]*z;if(depth<=.05)continue;
+    const px=gw/2+gf*(right[0]*x+right[1]*y+right[2]*z)/depth;
+    const py=gh/2-gf*(up[0]*x+up[1]*y+up[2]*z)/depth;
+    if(px< -20||px>gw+20||py< -20||py>gh+20)continue;
+    const p={x:px,y:py};
     visibleStars.push({s,p});
+    if(s.m>6.5&&s.id!==selectedStar){
+      const band=s.m<=7.5?0:s.m<=8.75?1:2;
+      const color=s.ci===null?1:s.ci<.45?0:s.ci>1.2?2:1;
+      faint[band*3+color].push(p);continue;
+    }
     const rgb=starColor(s.ci).join(','),r=Math.max(.62,clamp(2.35*Math.pow(10,-.14*s.m),.42,3.6)*scale);
     if(s.m<2.1){
       const gl=gctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*4.8);
@@ -147,6 +167,15 @@ function drawGroundStars(tr,b){
       groundLine(p.x-r*2.5,p.y,p.x+r*2.5,p.y);groundLine(p.x,p.y-r*2.5,p.x,p.y+r*2.5);
     }
     if(selectedStar===s.id){gctx.strokeStyle='#f2c77c';gctx.lineWidth=1.7;groundCircle(p.x,p.y,Math.max(8,r+5));gctx.stroke()}
+  }
+  const colors=['184,207,255','219,228,250','255,225,185'];
+  for(let i=0;i<faint.length;i++){
+    const points=faint[i];if(!points.length)continue;
+    const band=Math.floor(i/3),r=[.75,.6,.48][band]*scale;
+    gctx.fillStyle='rgba('+colors[i%3]+','+[.85,.72,.58][band]+')';
+    gctx.beginPath();
+    for(const p of points){gctx.moveTo(p.x+r,p.y);gctx.arc(p.x,p.y,r,0,Math.PI*2)}
+    gctx.fill();
   }
 }
 function drawGroundLabels(tr,b){
@@ -243,6 +272,9 @@ function queueGround(){
 function saveCamera(){storage.set('camera',camera)}
 function setView(next){
   view=next==='sphere'&&sphereReady?'sphere':next==='map'?'map':'ground';
+  if(view!=='ground'&&selectedStar&&starById.get(selectedStar)?.m>limit){
+    selectedStar=null;selectedCon=null;
+  }
   $('workspace').classList.toggle('ground-mode',view==='ground');
   $('workspace').classList.toggle('sphere-mode',view==='sphere');
   $('stage').hidden=view!=='map';$('groundStage').hidden=view!=='ground';$('groundControls').hidden=view!=='ground';

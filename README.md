@@ -24,7 +24,9 @@ Open [index.html](index.html) in a modern browser. The page works locally withou
 | Sky chart | Zenith-centred chart of the visible hemisphere |
 | Celestial sphere | Rotatable sphere with equatorial, ecliptic and horizon guides |
 
-The default limit is magnitude 6.0. The settings also offer 6.5, with additional stars retained where needed for constellation lines. The chart uses Western constellation patterns and covers all 88 IAU constellations. The app is intended for visual exploration. It uses approximate precession and sidereal time, a geometric horizon and no atmospheric refraction or proper motion. It does not plot the Sun, Moon or planets. The sky remains visible in daylight for planning.
+The default limit is magnitude 6.0. Ground view offers limits up to magnitude 10.0, while the sky chart and celestial sphere offer up to 6.5. Ground view settings are saved separately. Around 6.5 is a typical naked-eye limit under dark skies. Fainter settings are useful for optical observation planning. The HYG catalog is not complete to magnitude 10.
+
+The chart uses Western constellation patterns and covers all 88 IAU constellations. The app is intended for visual exploration. It uses approximate precession and sidereal time, a geometric horizon and no atmospheric refraction or proper motion. It does not plot the Sun, Moon or planets. The sky remains visible in daylight for planning.
 
 ## Build and test
 
@@ -43,9 +45,11 @@ The build writes the self-contained `index.html` from `src/` and `data/atlas.jso
 | `src/` | HTML template, translations and interactive views |
 | `data/atlas.json` | Filtered stellar catalog and constellation geometry and names |
 | `data/translations/` | Relevant Stellarium translation excerpts, with original headers |
-| `scripts/` | Build and translation consistency checks |
+| `scripts/` | Build, translation checks and local HYG import |
 | `tests/` | Headless smoke tests with a simulated browser environment |
 | `LICENSES/` | Third-party license texts |
+
+To regenerate the star entries from a locally obtained HYG v4.1 CSV, run `node scripts/import-hyg.cjs path/to/hygdata_v41.csv --write`, then rebuild and test. The import retains stars through magnitude 10 and any additional constellation-line stars.
 
 ## Publish on GitHub Pages
 

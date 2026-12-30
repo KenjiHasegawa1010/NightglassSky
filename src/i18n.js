@@ -98,3 +98,21 @@ const SPHERE_WORDS={
 for(const l of Object.keys(I18N))SPHERE_KEYS.forEach((k,i)=>I18N[l][k]=SPHERE_WORDS[l].split('|')[i]);
 const ROLL_LABEL={ja:'回転角',en:'Roll',zh_CN:'滚转角',zh_TW:'滾轉角',ko:'회전각',fr:'Roulis',de:'Rollwinkel',es:'Alabeo',it:'Rollio',pt_BR:'Rolagem',ru:'Крен',ar:'زاوية الدوران',hi:'रोल',id:'Rotasi',th:'มุมหมุน'};
 for(const l of Object.keys(I18N))I18N[l].roll=ROLL_LABEL[l];
+const GROUND_MAG_NOTE={
+ en:'Up to magnitude 10. Naked-eye visibility is typically around 6.5 under dark skies.',
+ ja:'10等星まで表示できます。暗い空での肉眼観測は一般に約6.5等星が目安です。',
+ zh_CN:'可显示至10等星。黑暗天空下肉眼极限通常约为6.5等。',
+ zh_TW:'可顯示至10等星。黑暗天空下肉眼極限通常約為6.5等。',
+ ko:'10등급까지 표시합니다. 어두운 하늘에서 맨눈 한계는 보통 약 6.5등급입니다.',
+ fr:'Affichage jusqu’à la magnitude 10. À l’œil nu, la limite est souvent proche de 6,5 sous un ciel sombre.',
+ de:'Anzeige bis Größe 10. Unter dunklem Himmel liegt die Sichtgrenze mit bloßem Auge meist bei etwa 6,5.',
+ es:'Muestra hasta magnitud 10. A simple vista, el límite en cielos oscuros suele ser de 6,5.',
+ it:'Mostra fino alla magnitudine 10. A occhio nudo, sotto un cielo buio, il limite è spesso circa 6,5.',
+ pt_BR:'Exibe até magnitude 10. A olho nu, o limite em céus escuros costuma ser cerca de 6,5.',
+ ru:'Показ до 10-й величины. Предел невооружённого глаза в тёмном небе обычно около 6,5.',
+ ar:'يعرض حتى القدر 10. يبلغ حد الرؤية بالعين المجردة في السماء المظلمة نحو 6.5 عادةً.',
+ hi:'10वें कांतिमान तक दिखाएँ। अँधेरे आकाश में नंगी आँख की सीमा आम तौर पर लगभग 6.5 है।',
+ id:'Tampilkan hingga magnitudo 10. Batas mata telanjang di langit gelap biasanya sekitar 6,5.',
+ th:'แสดงถึงโชติมาตร 10 ขีดจำกัดตาเปล่าในท้องฟ้ามืดโดยทั่วไปอยู่ราว 6.5'
+};
+for(const l of Object.keys(I18N))I18N[l].groundMagnitudeNote=GROUND_MAG_NOTE[l];

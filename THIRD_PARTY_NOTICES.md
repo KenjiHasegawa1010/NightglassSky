@@ -6,7 +6,7 @@ The MIT license covers original Nightglass Sky code and documentation. The follo
 
 ### HYG Database
 
-[HYG Database](https://github.com/astronexus/HYG-Database), Astronexus and contributors, provides the stellar catalog. The source is [HYG v4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The catalog was filtered to magnitude 6.5 and brighter, with additional stars needed for constellation lines retained. Coordinates were converted to degrees and rounded, fields were selected and identifiers normalized. The adapted catalog in `data/atlas.json` and `index.html` is available under CC BY-SA 4.0. The license text is in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt).
+[HYG Database](https://github.com/astronexus/HYG-Database), Astronexus and contributors, provides the stellar catalog. The source is [HYG v4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The catalog was filtered to magnitude 10 and brighter, with additional stars needed for constellation lines retained. Coordinates were converted to degrees and rounded, fields were selected and identifiers normalized. The adapted catalog in `data/atlas.json` and `index.html` is available under CC BY-SA 4.0. The license text is in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt).
 
 ### Stellarium Western sky culture
 
@@ -24,7 +24,7 @@ MIT ライセンスは Nightglass Sky 独自のコードと資料に適用しま
 
 ### HYG Database
 
-恒星カタログには Astronexus と貢献者による [HYG Database](https://github.com/astronexus/HYG-Database) を使用しています。出典は [HYG v4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv) で、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います。6.5 等級より明るい星を抽出し、星座線に必要な星も保持しました。座標を度に変換して丸め、項目を選択し、識別子を整理しました。 `data/atlas.json` と `index.html` の改変カタログは CC BY-SA 4.0 で提供します。本文は [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt) にあります。
+恒星カタログには Astronexus と貢献者による [HYG Database](https://github.com/astronexus/HYG-Database) を使用しています。出典は [HYG v4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv) で、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います。10 等級までの星を抽出し、星座線に必要な星も保持しました。座標を度に変換して丸め、項目を選択し、識別子を整理しました。 `data/atlas.json` と `index.html` の改変カタログは CC BY-SA 4.0 で提供します。本文は [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt) にあります。
 
 ### Stellarium の西洋星座文化
 

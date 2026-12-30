@@ -112,7 +112,7 @@ function spherePlanes(b,front,planes){
 }
 function sphereStars(b,front){
   for(const {s,e} of epochStars){
-    if(s.m>limit)continue;
+    if(s.m>limit)break;
     const q=sphereCameraPoint(eqVector(e),b);if((q[2]>=0)!==front)continue;
     const p=sphereScreen(q),r=Math.max(.62,clamp(2.65*Math.pow(10,-.14*s.m),.48,4)*clamp(sw/680,.72,1.15));
     if(p.x<0||p.x>sw||p.y<0||p.y>sh)continue;
